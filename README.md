@@ -16,7 +16,7 @@ A modern, production-ready portfolio website built with **Next.js 14**, **Tailwi
 1. Hero — name, tagline, profile, CTAs
 2. About — bio + key stats
 3. Skills — categorized technical skills
-4. Projects — ChatPilot, Hivemind, Backend Automation Engine
+4. Projects — case studies (quoting automation, AI voice receptionist, AI SMS booking agent, ChatPilot, sales call intelligence, food delivery platform, WB Connector). Add new ones in `lib/data.ts`; leave `image` empty to get a generated flow cover from `ProjectCover`.
 5. AI & Automation — AI agents, n8n, WhatsApp/Meta API, Instagram, embedded signup
 6. Experience — Qodeon Lab + ChatPilot timeline + education
 7. Achievements — ICPC, LeetCode, production wins

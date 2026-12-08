@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
 import { projects } from '@/lib/data';
+import ProjectCover from '@/components/ProjectCover';
 
 export default function Projects() {
   return (
@@ -51,13 +52,20 @@ export default function Projects() {
                 {/* Image */}
                 <Link href={`/projects/${project.slug}`} className="block">
                   <div className="relative aspect-[16/10] overflow-hidden bg-elevated">
-                    <Image
-                      src={project.image}
-                      alt={project.name}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    ) : (
+                      <ProjectCover
+                        name={project.name}
+                        flow={project.flow ?? project.stack}
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
                     <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/20 border border-success/30 backdrop-blur">
                       <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />

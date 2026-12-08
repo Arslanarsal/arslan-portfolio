@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { projects } from '@/lib/data';
+import ProjectCover from '@/components/ProjectCover';
 
 type Project = (typeof projects)[number];
 
@@ -87,13 +88,21 @@ export default function ProjectDetail({ project }: { project: Project }) {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mt-10 relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/5 bg-elevated"
         >
-          <Image
-            src={project.image}
-            alt={project.name}
-            fill
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover"
-          />
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-cover"
+            />
+          ) : (
+            <ProjectCover
+              name={project.name}
+              flow={project.flow ?? project.stack}
+              size="hero"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
         </motion.div>
 
